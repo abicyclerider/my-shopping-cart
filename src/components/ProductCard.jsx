@@ -1,10 +1,10 @@
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, addToCart }) {
     return (
         <div>
             <h1>{product.title}</h1>
             <img src={product.image} alt={product.title} />
             <p>Price: {product.price}</p>
-            <button>Add to cart</button>
+            <button onClick={() => addToCart(product)}>Add to cart</button>
         </div>
     )
 }

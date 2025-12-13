@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react"
+import ProductCard from "../components/ProductCard"
+import { useOutletContext } from "react-router-dom"
 
 
 
 export default function ShopPage() {
+    const { addToCart } = useOutletContext()
     const [products, setProducts] = useState([])
     
     useEffect(() => {
@@ -24,11 +27,11 @@ export default function ShopPage() {
     return (
         <div>
             <h1>Products!</h1>
-            <ul>
+            <div>
                 {products.map((product) => (
-                    <li key={product.id}>{product.title}</li>
+                    <ProductCard product={product} key={product.id} addToCart={addToCart}/>
                 ))}
-            </ul>
+            </div>
         </div>
     )
 }
